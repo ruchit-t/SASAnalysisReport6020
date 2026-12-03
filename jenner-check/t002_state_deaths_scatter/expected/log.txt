@@ -1,0 +1,146 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname data1 '.';
+NOTE: Library DATA1 assigned path=..
+5
+6          /* sample rows standing in for the two NCHSData.xlsx sheets (same columns) */
+7          data data1.total_all_causes;
+8            infile datalines dsd truncover;
+9            length _113_Cause_Name $40 Cause_Name $30 State $20;
+10           input Year _113_Cause_Name $ Cause_Name $ State $ Deaths Age_adjusted_Death_Rate;
+11         datalines;
+24         ;
+25         run;
+NOTE: DATA DATA1.TOTAL_ALL_CAUSES
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set DATA1.TOTAL_ALL_CAUSES has 12 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         data data1.death_by_diseases;
+28           infile datalines dsd truncover;
+29           length _113_Cause_Name $40 Cause_Name $30 State $20;
+30           input Year _113_Cause_Name $ Cause_Name $ State $ Deaths Age_adjusted_Death_Rate;
+31         datalines;
+44         ;
+45         run;
+NOTE: DATA DATA1.DEATH_BY_DISEASES
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set DATA1.DEATH_BY_DISEASES has 12 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46
+47         /* Restructing the sas table and renaming/dropping columns */
+48         data data1.total_all_cases;
+49         	set data1.total_all_causes;
+50         	label  _113_Cause_Name = 'Cause Name'
+51         	  Cause_Name = 'Common Name';
+52         	drop Age_adjusted_Death_Rate;
+53         run;
+NOTE: DATA DATA1.TOTAL_ALL_CASES
+
+
+NOTE: There were 12 observations read from the data set DATA1.TOTAL_ALL_CAUSES.
+NOTE: The data set DATA1.TOTAL_ALL_CASES has 12 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55         proc contents data= data1.total_all_cases;
+56         run;
+NOTE: PROC CONTENTS data=DATA1.TOTAL_ALL_CASES
+
+57
+58
+59         /* Restructing the sas table and renaming/dropping columns for USA*/
+60         data data1.total_deaths_usa_overall;
+61         set data1.total_all_cases;
+62         where State = 'United States';
+63         run;
+NOTE: DATA DATA1.TOTAL_DEATHS_USA_OVERALL
+
+
+NOTE: There were 3 observations read from the data set DATA1.TOTAL_ALL_CASES.
+      WHERE State='United States';
+NOTE: The data set DATA1.TOTAL_DEATHS_USA_OVERALL has 3 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64
+65         /* Restructing the sas OVERALL table and renaming/dropping columns for each state */
+66         data data1.total_deaths_state_overall;
+67         set data1.total_all_cases;
+68         where State NE 'United States';
+69         run;
+NOTE: DATA DATA1.TOTAL_DEATHS_STATE_OVERALL
+
+
+NOTE: There were 9 observations read from the data set DATA1.TOTAL_ALL_CASES.
+      WHERE State not = 'United States';
+NOTE: The data set DATA1.TOTAL_DEATHS_STATE_OVERALL has 9 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         /* Restructing the death_by_disease table by filtering out USA for each diseases */
+72         data data1.deaths_usa_each_cause;
+73         set data1.death_by_diseases;
+74         where State = 'United States';
+75         label  _113_Cause_Name = 'Cause Name'
+76         	  Cause_Name = 'Common Name';
+77         	drop Age_adjusted_Death_Rate;
+78         run;
+NOTE: DATA DATA1.DEATHS_USA_EACH_CAUSE
+
+
+NOTE: There were 6 observations read from the data set DATA1.DEATH_BY_DISEASES.
+      WHERE State='United States';
+NOTE: The data set DATA1.DEATHS_USA_EACH_CAUSE has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+79
+80         /* Restructing the death_by_disease table and renaming/dropping columns for each state (EXCEPT usa) */
+81         data data1.deaths_each_state_cause;
+82         set data1.death_by_diseases;
+83         where State NE 'United States';
+84         label  _113_Cause_Name = 'Cause Name'
+85         	  Cause_Name = 'Common Name';
+86         	drop Age_adjusted_Death_Rate;
+87         run;
+NOTE: DATA DATA1.DEATHS_EACH_STATE_CAUSE
+
+
+NOTE: There were 6 observations read from the data set DATA1.DEATH_BY_DISEASES.
+      WHERE State not = 'United States';
+NOTE: The data set DATA1.DEATHS_EACH_STATE_CAUSE has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+88
+89         /* Graph of Deaths in each state for 2017,2016,2015 */
+90         ods rtf file='./Deaths2015_2017.rtf';
+91
+92         ods graphics on / width=20in height=6in;
+NOTE: ODS Graphics is ON (width=20in, height=6in, format=SVG).
+93         title "Deaths by all causes in all states from 2015-2017";
+94         proc sgplot data = data1.total_deaths_state_overall(where=(Year>=2015));
+95         scatter x=State y=Deaths / datalabel=Deaths markerattrs=(symbol=CircleFilled size=8)
+96         group= Year;
+97         xaxis display=(noline noticks) grid;
+98         run;
+NOTE: PROC SGPLOT data=DATA1.TOTAL_DEATHS_STATE_OVERALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+99         title;
+100
+101        ods rtf close;
+NOTE: ODS RTF: wrote report to /tmp/work/r_449b17cb591a4fb8a91ea3336cb9608a/Deaths2015_2017.rtf.

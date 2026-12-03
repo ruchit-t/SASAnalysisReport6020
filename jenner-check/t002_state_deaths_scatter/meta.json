@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_state_deaths_scatter",
+  "source_file": "FinalProject.sas",
+  "source_blob_sha": "9e8f840c1ef7fa0fad36689bb21fa2ab1cbb2512",
+  "source_commit": "8b32f2bd18d64ea6164809b29e74fe32a50fdf94",
+  "notes": "Mock rows replace the xlsx imports; libname and ODS RTF paths made relative. Runs the data prep and the PROC SGPLOT state scatter for 2015-2017."
+}
