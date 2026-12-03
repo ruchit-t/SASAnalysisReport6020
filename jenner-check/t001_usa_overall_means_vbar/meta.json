@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_usa_overall_means_vbar",
+  "source_file": "FinalProject.sas",
+  "source_blob_sha": "9e8f840c1ef7fa0fad36689bb21fa2ab1cbb2512",
+  "source_commit": "8b32f2bd18d64ea6164809b29e74fe32a50fdf94",
+  "notes": "Mock rows replace the xlsx imports; libname and ODS PDF paths made relative. Runs the data prep, PROC MEANS and the PROC SGPLOT VBAR for USA totals."
+}

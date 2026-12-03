@@ -1,0 +1,45 @@
+                                                   The Jenner System              16:41 Thursday, December 3, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        DATA1.TOTAL_ALL_CASES    Observations          12
+                         Member Type          DATA                     Variables             5
+                         Engine               PARQUET                  Indexes               0
+                         Created              12/03/2026 16:41:22      Deleted Observations  0
+                         Last Modified        12/03/2026 16:41:22      Compressed            NO
+                         Protection                                    Sorted                NO
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                     Filename           ././total_all_cases.parquet
+                                     Release Created    1.5.134
+                                     Host Created       LINUX
+                                     Inode Number       2858015
+                                     Access Permission  rw-r--r--
+                                     File Size (bytes)  4346
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                   #    Variable           Type    Len    Label
+
+                                   2    Cause_Name         Char     30    Common Name
+                                   5    Deaths             Num       8
+                                   3    State              Char     20
+                                   4    Year               Num       8
+                                   1    _113_Cause_Name    Char     40    Cause Name
+
+                             Overall Statistical Report of USA from the period of 1997-2017                            2
+                                                                                  16:41 Thursday, December 3, 2026
+
+                                              Analysis Variable : Deaths
+
+                      N               Mean          Std Dev            Minimum            Maximum
+                      ---------------------------------------------------------------------------
+                      3    2756793.6666667    51593.4670897    2712630.0000000    2813503.0000000
+                      ---------------------------------------------------------------------------
+
